@@ -11,6 +11,10 @@ go get github.com/tobycroft/TuuzNet
 package main
 
 import (
-    "github.com/tobycroft/gorose-pro"
+    "github.com/tobycroft/TuuzNet"
 )
 ```
+
+# 初始化
+### [MySQL初始化](./初始化方法MySQL)
+### [Oracle初始化](./初始化方法Oracle)
