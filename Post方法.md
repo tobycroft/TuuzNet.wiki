@@ -11,15 +11,37 @@
 	retbyte, err := post.SendUrlXEncode().RetBytes()
 
 //如果是protobuf返回二进制等就使用
-retbyte, err := post.SendGet().RetBytes()
+retbyte, err := post.SendUrlXEncode().RetBytes()
 
 //如果是string
-retbyte, err := post.SendGet().RetString()
+retbyte, err := post.SendFormData().RetString()
 
 //如果是json
-retbyte, err := post.SendGet().RetJson()
+retbyte, err := post.SendJson().RetJson()
 
-//如果想看下客户端的Cookie缓存
-retbyte, err := post.SendGet().RetCookie()
+//Post还支持RPC
+retbyte, err := post.SendRPC("用户名","密码").RetCookie()
+
+```
+
+## 单行模式
+```go
+	curl := new(Net.Post).New()
+	post, err := curl.PostFormData("https://test.com/api",
+		map[string]any{
+			"query": "string",
+		},
+		map[string]string{
+			"post": "formdata",
+		},
+		map[string]string{
+			"header": "ua",
+		},
+		map[string]string{
+			"cookie": "val",
+		},
+	)
+
+//除了Formdata还有PostUrlXEncode等等模式
 
 ```
