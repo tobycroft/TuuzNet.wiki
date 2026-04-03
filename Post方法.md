@@ -1,12 +1,25 @@
-
+## PostBuilder构建器模式
 ```go
-	get := new(Net.PostBuilder).New()
-	get.SetUrl(url_stats)
-	get.SetHeader(map[string]string{
+	post := new(Net.PostBuilder).New()
+	post.SetUrl("https://www.xxx.com/api")
+	post.SetHeader(map[string]string{
 		"ver": "4.1.0",
 	})
-	get.SetPostData(map[string]any{
+	post.SetPostData(map[string]any{
 		"aa": 28,
 	})
-	retbyte, err := get.SendUrlXEncode().RetBytes()
+	retbyte, err := post.SendUrlXEncode().RetBytes()
+
+//如果是protobuf返回二进制等就使用
+retbyte, err := post.SendGet().RetBytes()
+
+//如果是string
+retbyte, err := post.SendGet().RetString()
+
+//如果是json
+retbyte, err := post.SendGet().RetJson()
+
+//如果想看下客户端的Cookie缓存
+retbyte, err := post.SendGet().RetCookie()
+
 ```
