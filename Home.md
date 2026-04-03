@@ -1,7 +1,16 @@
 # TuuzNet CURL客户端
 
-导入包
+### 导入包
 
 ```go
 go get github.com/tobycroft/TuuzNet
+```
+
+### 项目中使用
+```go
+package main
+
+import (
+    "github.com/tobycroft/gorose-pro"
+)
 ```
