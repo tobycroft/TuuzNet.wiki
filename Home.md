@@ -16,5 +16,5 @@ import (
 ```
 
 # 初始化
-### [MySQL初始化](./初始化方法MySQL)
-### [Oracle初始化](./初始化方法Oracle)
+### [Get方法](./Get方法)
+### [Post方法](./Post方法)
